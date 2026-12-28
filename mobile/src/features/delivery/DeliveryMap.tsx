@@ -30,12 +30,22 @@ import Geolocation from '@react-native-community/geolocation';
 import CustomButton from '@components/ui/CustomButton';
 import { hocStyles } from '@styles/GlobalStyles';
 
+const routes = [
+  { latitude: 17.445379668858493, longitude: 78.37875466503696 },
+  { latitude: 17.445355475063334, longitude: 78.37905662544857 },
+  { latitude: 17.445257760859345, longitude: 78.37961600310733 },
+  { latitude: 17.44519203182961, longitude: 78.37987628469027 },
+  { latitude: 17.445116565136626, longitude: 78.38015953229524 },
+];
+
 const DeliveryMap = () => {
   const route = useRoute();
   const user = useAuthStore(state => state.user);
   const [orderData, setOrderData] = useState<any>(null);
   const [myLocation, setMyLocation] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [index, setIndex] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
   const orderDetails = route?.params;
 
   //   console.log('----------');
@@ -72,6 +82,30 @@ const DeliveryMap = () => {
     }
     sendLiveUpdates();
   }, [myLocation]);
+
+  useEffect(() => {
+    if (isRunning) {
+      const timerId = setInterval(() => {
+        setIndex(prev => {
+          if (prev >= routes.length - 1) {
+            setIsRunning(false);
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 3000);
+      return () => clearInterval(timerId);
+    }
+  }, [index, isRunning]);
+
+  useEffect(() => {
+    if (!isRunning) return;
+    async function liveOrderUpdates() {
+      console.log('sending liver order updates->', routes[index]);
+      await sendLiveOrderUpdates(orderData?._id, routes[index], 'arriving');
+    }
+    liveOrderUpdates();
+  }, [index, isRunning]);
 
   useEffect(() => {
     console.log('location watch');
@@ -145,6 +179,7 @@ const DeliveryMap = () => {
   };
 
   const orderPickedUp = async () => {
+    setIsRunning(true);
     const data = await sendLiveOrderUpdates(
       orderData?._id,
       myLocation,

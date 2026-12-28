@@ -40,10 +40,9 @@ export const fetchOrders = async (
   userId: string,
   branchId: string,
 ) => {
-  let uri =
-    status === 'available'
-      ? `/order?status=${status}&branchId=${branchId}`
-      : `/order?branchId=${branchId}&deliveryPartnerId=${userId}&status=${status}`;
+  let uri = !(status === 'delivered')
+    ? `/order?status=${status}&branchId=${branchId}`
+    : `/order?branchId=${branchId}&deliveryPartnerId=${userId}&status=${status}`;
 
   try {
     const response = await appAxios.get(uri);

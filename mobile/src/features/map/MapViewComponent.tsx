@@ -1,4 +1,4 @@
-import { CodegenTypes, StyleSheet, Text, View } from 'react-native';
+import { Alert, CodegenTypes, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 
 import MapView, { Polyline } from 'react-native-maps';
@@ -48,6 +48,7 @@ const MapViewComponent = ({
           strokeWidth={5}
           onError={err => {
             console.log(err);
+            Alert.alert(err);
           }}
         />
       )}

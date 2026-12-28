@@ -1,13 +1,5 @@
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
-export function toStandardBase64(base64url: string) {
-  let b64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
-  const pad = b64.length % 4;
-  if (pad === 2) b64 += '==';
-  else if (pad === 3) b64 += '=';
-  return b64;
-}
-
 export const urlToBase64Fetch = async (url: string): Promise<string> => {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);

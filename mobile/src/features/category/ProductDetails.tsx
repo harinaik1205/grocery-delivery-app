@@ -30,7 +30,6 @@ import Share from 'react-native-share';
 import {
   downloadImage,
   getErrorString,
-  toStandardBase64,
   urlToBase64Fetch,
 } from '@utils/utility';
 
@@ -79,7 +78,6 @@ const ProductDetails = ({ route }: any) => {
   const onShare = async () => {
     // Alert.alert('share clicked');
     const base64Url = await urlToBase64Fetch(product?.image!);
-    const imgUrl = toStandardBase64(base64Url);
     try {
       const { path, mime } = await downloadImage(
         product?.image!,
@@ -88,6 +86,7 @@ const ProductDetails = ({ route }: any) => {
       await Share.open({
         title: product?.name,
         message: `Check out this product on LocalMart - ${product?.name}\nhttps://grocery-delivery-app-deeplinking.vercel.app/product/${product?._id}\n`,
+
         url: Platform.OS === 'android' ? `file://${path}` : path,
         type: mime,
       });
@@ -102,7 +101,7 @@ const ProductDetails = ({ route }: any) => {
    */
   const shareSingleImage = async () => {
     const base64Url = await urlToBase64Fetch(product?.image!);
-    const imgUrl = toStandardBase64(base64Url);
+    // const imgUrl = toStandardBase64(base64Url);
     // Alert.alert('Image URL', base64Url);
     const shareOptions = {
       title: 'Share file',

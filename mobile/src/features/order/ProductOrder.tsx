@@ -81,6 +81,7 @@ const ProductOrder = () => {
       await Share.open({
         title: 'Cart',
         message: `Hi, check out my cart with ${cart.length} items and total price of ₹${totalPrice}. Please review and make the payment to place the order.\nhttps://grocery-delivery-app-deeplinking.vercel.app/share=cart/${cart[0]?.item?._id}\n`,
+
         url: Platform.OS === 'android' ? `file://${path}` : path,
         type: mime,
         subject: 'Cart',

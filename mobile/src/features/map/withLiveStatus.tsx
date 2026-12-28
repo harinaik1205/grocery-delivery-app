@@ -22,6 +22,7 @@ const withLiveStatus = <P extends object>(
 
     const fetchOrderDetails = async () => {
       const data = await getOrderById(currentOrder?._id);
+
       setCurrentOrder(data);
     };
 

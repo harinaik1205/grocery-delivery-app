@@ -111,7 +111,9 @@ const productsList =
 
 
 
-export const categories = [
+
+
+    export const categories = [
     {
         id: 1,
         name: "Milk, Curd & Paneer",
