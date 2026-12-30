@@ -1,3 +1,4 @@
+import Address from "./address.js";
 import Branch from "./branch.js";
 import Category from "./category.js";
 import Counter from "./counter.js";
@@ -14,4 +15,5 @@ export {
   Admin,
   Product,
   Category,
+  Address,
 };
