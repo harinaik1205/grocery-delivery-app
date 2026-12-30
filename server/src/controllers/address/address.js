@@ -1,5 +1,4 @@
-import { Customer } from "../../models.js";
-import Address from "../../models/address.js";
+import { Customer, Address } from "../../models/index.js";
 
 // const unSetOtherDefaults = (customerId, addressId) => {
 //   Address.updateMany(
