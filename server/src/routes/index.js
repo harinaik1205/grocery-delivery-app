@@ -1,3 +1,4 @@
+import { addressRoutes } from "./address.js";
 import { authRoutes } from "./auth.js";
 import { orderRoutes } from "./order.js";
 import { categoryRoutes, productRoutes } from "./products.js";
@@ -9,4 +10,5 @@ export const registerRoutes = async (fastify) => {
   fastify.register(productRoutes, { prefix });
   fastify.register(categoryRoutes, { prefix });
   fastify.register(orderRoutes, { prefix });
+  fastify.register(addressRoutes, { prefix });
 };
