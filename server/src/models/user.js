@@ -10,6 +10,9 @@ const userSchema = new Schema({
     type: Boolean,
     default: false,
   },
+  fid: {
+    type: String,
+  },
 });
 
 const customerSchema = new Schema({

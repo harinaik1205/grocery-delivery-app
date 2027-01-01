@@ -192,3 +192,33 @@ export const saveFcmToken = async (req, reply) => {
     });
   }
 };
+
+export const saveInstallationId = async (req, reply) => {
+  try {
+    const { userId, role } = req.user;
+    const { fid } = req.body;
+    let user;
+
+    if (role === "Customer") {
+      user = await Customer.findById(userId);
+    } else if (role === "DeliveryPartner") {
+      user = await DeliveryPartner.findById(userId);
+    }
+    if (!user) {
+      return reply.status(404).send({
+        message: `${role === "Customer" ? "Customer" : "Delivery Partner"}
+        } not found`,
+      });
+    }
+    user.fid = fid;
+    await user.save();
+    return reply.status(200).send({
+      success: true,
+      message: "Firebase Installation ID saved successfully",
+    });
+  } catch (error) {
+    return reply.status(500).send({
+      message: error,
+    });
+  }
+};

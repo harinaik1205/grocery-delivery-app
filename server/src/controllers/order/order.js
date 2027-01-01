@@ -4,7 +4,10 @@ import {
   Customer,
   DeliveryPartner,
 } from "../../models/index.js";
-import { sendNotification } from "../../utils/helper.js";
+import {
+  sendNotification,
+  sendNotificationMessage,
+} from "../../utils/helper.js";
 
 const STATUS_MESSAGES = {
   accepted: "Your order has been accepted by the delivery partner.",
@@ -68,17 +71,28 @@ export const createOrder = async (req, reply) => {
         path: "deliveryPartner",
       },
     ]);
-    sendNotification(userId, "customer", {
+    // sendNotification(userId, "customer", {
+    //   title: "Order Created",
+    //   body: `Your order #${newOrder?._id} has been ${newOrder?.status}.`,
+    //   orderId: newOrder?._id,
+    // });
+
+    sendNotificationMessage(userId, "customer", {
       title: "Order Created",
       body: `Your order #${newOrder?._id} has been ${newOrder?.status}.`,
       orderId: newOrder?._id,
     });
-
-    sendNotification("6a873e6c1e4b7c320caa9166", "deliveryPartner", {
+    sendNotificationMessage("6a873e6c1e4b7c320caa9166", "deliveryPartner", {
       title: "New Order",
-      body: "Please accept the order within 300 seconds",
+      body: `Please accept the order within 300 seconds.`,
       orderId: newOrder?._id,
     });
+
+    // sendNotification("6a873e6c1e4b7c320caa9166", "deliveryPartner", {
+    //   title: "New Order",
+    //   body: "Please accept the order within 300 seconds",
+    //   orderId: newOrder?._id,
+    // });
 
     return reply.status(201).send(savedOrder);
   } catch (error) {
@@ -127,6 +141,11 @@ export const confirmOrder = async (req, reply) => {
       body: `Your order #${order?._id} has been ${order.status}.`,
       orderId: order?._id || orderId,
     });
+    sendNotificationMessage(order.customer, "customer", {
+      title: "Order Confirmed",
+      body: `Your order #${order?._id} has been ${order.status}.`,
+      orderId: order?._id || orderId,
+    });
 
     console.log("order confirmed", order);
 
@@ -170,6 +189,11 @@ export const updateOrderStatus = async (req, reply) => {
 
     req.server.io.to(orderId).emit("liveTrackingUpdates", order);
     sendNotification(order.customer, "customer", {
+      title: "Order Update",
+      body: STATUS_MESSAGES[status] ?? `Your order status is now ${status}.`,
+      orderId: order?._id || orderId,
+    });
+    sendNotificationMessage(order.customer, "customer", {
       title: "Order Update",
       body: STATUS_MESSAGES[status] ?? `Your order status is now ${status}.`,
       orderId: order?._id || orderId,

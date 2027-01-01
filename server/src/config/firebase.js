@@ -7,7 +7,7 @@ import { dirname, join } from "path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const serviceAccount = JSON.parse(
-  readFileSync(join(__dirname, "../../serviceAccount.json")),
+  readFileSync(join(__dirname, "../../grocery-food-service-account.json")),
 );
 
 export const initializeFirebaseApp = () => {
